@@ -520,6 +520,18 @@ a {
     max-width: 650px;
 }
 
+/* Inleiding programmapagina even breed als het programmagrid */
+
+.programma-pagina .section-heading {
+    max-width: none;
+    width: 100%;
+}
+
+.programma-pagina .section-heading > .programma-intro {
+    max-width: none;
+    width: 100%;
+}
+
 /* #endregion */
 
 
@@ -793,6 +805,11 @@ a {
 
 .program-section {
     background-color: var(--cream);
+    padding: 65px;
+}
+
+.program-section .eyebrow {
+    color: var(--red);
 }
 
 .program-grid {
@@ -926,7 +943,7 @@ a {
 }
 
 .program-link:hover {
-    gap: 13px;
+    gap: 20px;
 }
 
 /* Knop onder het programma */

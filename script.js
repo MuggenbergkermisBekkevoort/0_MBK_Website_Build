@@ -35,7 +35,7 @@ async function loadHeader() {
         if (isProgrammaPagina) {
             headerHTML = headerHTML.replaceAll('href="index.html', 'href="../index.html');
             headerHTML = headerHTML.replaceAll('href="programma.html', 'href="../programma.html');
-            headerHTML = headerHTML.replaceAll('href="de-muggenbergse-stappers.html', 'href="../stappers.html');
+            headerHTML = headerHTML.replaceAll('href="de-muggenbergse-stappers.html', 'href="../de-muggenbergse-stappers.html');
             headerHTML = headerHTML.replaceAll('href="vorige-edities.html', 'href="../vorige-edities.html');
             headerHTML = headerHTML.replaceAll('href="sponsors.html', 'href="../sponsors.html');
             headerHTML = headerHTML.replaceAll('href="contact.html', 'href="../contact.html');

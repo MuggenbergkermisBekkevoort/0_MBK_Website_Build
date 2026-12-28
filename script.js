@@ -55,7 +55,45 @@ async function loadHeader() {
 
 
 /* =========================================
-   2. MOBIELE NAVIGATIE
+   2. CENTRALE FOOTER INLADEN
+   ========================================= */
+
+// #region Centrale footer
+
+async function loadFooter() {
+
+    const footerContainer = document.getElementById("footer-placeholder");
+
+    if (!footerContainer) return;
+
+    // Bepalen vanuit welke map de pagina wordt geopend
+    const isProgrammaPagina = window.location.pathname.includes("/programma/");
+
+    const footerPath = isProgrammaPagina
+        ? "../footer.txt"
+        : "footer.txt";
+
+    try {
+        const response = await fetch(footerPath);
+
+        if (!response.ok) {
+            throw new Error("De footer kon niet worden geladen.");
+        }
+
+        const footerHTML = await response.text();
+
+        footerContainer.innerHTML = footerHTML;
+
+    } catch (error) {
+        console.error("Fout bij laden van de footer:", error);
+    }
+}
+
+// #endregion
+
+
+/* =========================================
+   3. MOBIELE NAVIGATIE
    ========================================= */
 
 // #region Mobiele navigatie
@@ -114,7 +152,7 @@ function initializeMobileNavigation() {
 
 
 /* =========================================
-   3. AFTELKLOK
+   4. AFTELKLOK
    ========================================= */
 
 // #region Aftelklok
@@ -195,12 +233,13 @@ function updateCountdown() {
 
 
 /* =========================================
-   4. INITIALISATIE
+   5. INITIALISATIE
    ========================================= */
 
 // #region Initialisatie
 
 loadHeader();
+loadFooter();
 
 // Aftelklok onmiddellijk uitvoeren
 updateCountdown();

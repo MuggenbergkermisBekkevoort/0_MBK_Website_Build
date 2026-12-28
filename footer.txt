@@ -1,0 +1,19 @@
+<footer class="site-footer" id="contact">
+    <div class="container footer-content">
+
+        <div>
+            <h2>Muggenbergkermis</h2>
+            <p>Een dorp. Een traditie. Een feest.</p>
+        </div>
+
+        <div>
+            <p>Bekkevoort</p>
+            <p>Contactgegevens volgen binnenkort.</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© Muggenbergkermis – Alle rechten voorbehouden</p>
+    </div>
+</footer>

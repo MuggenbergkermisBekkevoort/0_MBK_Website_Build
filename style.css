@@ -25,15 +25,30 @@
 }
 
 html {
+    min-height: 100%;
+    background-color: #202020;
+    
     scroll-behavior: smooth;
     scroll-padding-top: 90px;
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: var(--cream);
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: #202020;
     color: var(--anthracite);
+
+    font-family: Arial, Helvetica, sans-serif;
     line-height: 1.6;
+}
+
+main {
+    flex: 1 0 auto;
+    background-color: var(--cream);
 }
 
 a {
@@ -1240,6 +1255,12 @@ a {
    ========================================= */
 
 /* #region Footer */
+
+#footer-placeholder {
+    margin-top: auto;
+    flex-shrink: 0;
+    background-color: #202020;
+}
 
 .site-footer {
     background-color: var(--anthracite);

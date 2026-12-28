@@ -1,4 +1,3 @@
-
 /* ===============================================
    MUGGENBERGKERMIS - BASISVORMGEVING - style.css
    =============================================== */
@@ -63,12 +62,18 @@ a {
 /* #region Header en navigatie */
 
 .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
+    position: relative;
     background-color: var(--yellow-dark);
     color: var(--anthracite);
     border-bottom: 5px solid var(--red);
+}
+
+/* Centrale header - sticky position */
+
+#header-placeholder {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
 .header-content {
@@ -104,7 +109,7 @@ a {
     align-items: center;
     justify-content: flex-end;
     flex-wrap: wrap;
-    gap: 25px;
+    gap: 30px;
 }
 
 .main-nav a {
@@ -836,12 +841,18 @@ a {
     background-color: #FFFFFF;
     border-radius: 5px;
     box-shadow: 0 5px 20px rgba(41, 41, 41, 0.08);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    transition: transform 0.5s ease, box-shadow 0.25s ease;
 }
 
 .program-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-15px);
     box-shadow: 0 10px 28px rgba(41, 41, 41, 0.14);
+    outline: 3px solid var(--red);
+}
+
+.program-card:hover .program-link {
+    transform: scale(1.5);
+    transform-origin: left center;
 }
 
 /* Afbeeldingen */
@@ -939,7 +950,9 @@ a {
     font-size: 13px;
     font-weight: 800;
     text-decoration: none;
-    transition: gap 0.2s ease;
+    transform: scale(1);
+    transform-origin: left center;
+    transition: transform 1s ease;
 }
 
 .program-link:hover {

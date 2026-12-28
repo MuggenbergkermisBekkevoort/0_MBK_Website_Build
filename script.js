@@ -1,19 +1,71 @@
-
 /* ===============================================
    MUGGENBERGKERMIS - INTERACTIVITEIT - script.js
    =============================================== */
 
 
 /* =========================================
-   1. MOBIELE NAVIGATIE
+   1. CENTRALE HEADER INLADEN
+   ========================================= */
+
+// #region Centrale header
+
+async function loadHeader() {
+
+    const headerContainer = document.getElementById("header-placeholder");
+
+    if (!headerContainer) return;
+
+    // Bepalen vanuit welke map de pagina wordt geopend
+    const isProgrammaPagina = window.location.pathname.includes("/programma/");
+
+    const headerPath = isProgrammaPagina
+        ? "../header.txt"
+        : "header.txt";
+
+    try {
+        const response = await fetch(headerPath);
+
+        if (!response.ok) {
+            throw new Error("De header kon niet worden geladen.");
+        }
+
+        let headerHTML = await response.text();
+
+        // Navigatielinks aanpassen voor submappen
+        if (isProgrammaPagina) {
+            headerHTML = headerHTML.replaceAll('href="index.html', 'href="../index.html');
+            headerHTML = headerHTML.replaceAll('href="programma.html', 'href="../programma.html');
+            headerHTML = headerHTML.replaceAll('href="de-muggenbergse-stappers.html', 'href="../stappers.html');
+            headerHTML = headerHTML.replaceAll('href="vorige-edities.html', 'href="../vorige-edities.html');
+            headerHTML = headerHTML.replaceAll('href="sponsors.html', 'href="../sponsors.html');
+            headerHTML = headerHTML.replaceAll('href="contact.html', 'href="../contact.html');
+        }
+
+        headerContainer.innerHTML = headerHTML;
+
+        // Mobiele navigatie pas initialiseren na het laden
+        initializeMobileNavigation();
+
+    } catch (error) {
+        console.error("Fout bij laden van de header:", error);
+    }
+}
+
+// #endregion
+
+
+/* =========================================
+   2. MOBIELE NAVIGATIE
    ========================================= */
 
 // #region Mobiele navigatie
 
-const menuToggle = document.getElementById("menuToggle");
-const mainNav = document.getElementById("mainNav");
+function initializeMobileNavigation() {
 
-if (menuToggle && mainNav) {
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
+
+    if (!menuToggle || !mainNav) return;
 
     // Menu openen en sluiten
     menuToggle.addEventListener("click", () => {
@@ -27,9 +79,7 @@ if (menuToggle && mainNav) {
     });
 
     // Menu sluiten wanneer een link wordt aangeklikt
-    const navigationLinks = mainNav.querySelectorAll("a");
-
-    navigationLinks.forEach(link => {
+    mainNav.querySelectorAll("a").forEach(link => {
         link.addEventListener("click", () => {
             mainNav.classList.remove("active");
             menuToggle.setAttribute("aria-expanded", "false");
@@ -64,24 +114,18 @@ if (menuToggle && mainNav) {
 
 
 /* =========================================
-   2. AFTELKLOK
+   3. AFTELKLOK
    ========================================= */
 
 // #region Aftelklok
 
-// Vul hier later de officiële datum en het uur in.
-// Voorbeeld: "2027-09-03T18:00:00"
-// Laat voorlopig op null staan zolang de datum niet bevestigd is.
-
-// deze regel uit commentaar halen voor exact een datum en tijd in te vullen
-// const EVENT_DATE = null; // "2027-09-03T18:00:00"
-
-// deze regel uit commentaar halen voor steeds elk eerste weekend (zaterdag) van september te gebruiken
 function getNextEventDate() {
+
     const now = new Date();
     const year = now.getFullYear();
 
     for (let eventYear = year; ; eventYear++) {
+
         // Zoek de eerste zaterdag van september
         const firstDay = new Date(eventYear, 8, 1);
         const daysUntilSaturday = (6 - firstDay.getDay() + 7) % 7;
@@ -114,34 +158,6 @@ function updateCountdown() {
 
     if (!countdown) return;
 
-    
-    if (!EVENT_DATE) {
-        countdown.innerHTML = `
-            <div class="countdown-item">
-                <span>--</span>
-                <small>DAGEN</small>
-            </div>
-            <div class="countdown-item">
-                <span>--</span>
-                <small>UREN</small>
-            </div>
-            <div class="countdown-item">
-                <span>--</span>
-                <small>MINUTEN</small>
-            </div>
-            <div class="countdown-item">
-                <span>--</span>
-                <small>SECONDEN</small>
-            </div>
-
-            <p class="countdown-message">
-                De datum van de volgende editie wordt binnenkort bekendgemaakt!
-            </p>
-        `;
-        return;
-    }
-
-
     const targetDate = new Date(EVENT_DATE);
     const now = new Date();
     const difference = targetDate.getTime() - now.getTime();
@@ -162,11 +178,29 @@ function updateCountdown() {
     const minutes = Math.floor((difference / 60000) % 60);
     const seconds = Math.floor((difference / 1000) % 60);
 
-    document.getElementById("days").textContent = days;
-    document.getElementById("hours").textContent = String(hours).padStart(2, "0");
-    document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
-    document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+    const daysElement = document.getElementById("days");
+    const hoursElement = document.getElementById("hours");
+    const minutesElement = document.getElementById("minutes");
+    const secondsElement = document.getElementById("seconds");
+
+    if (!daysElement || !hoursElement || !minutesElement || !secondsElement) return;
+
+    daysElement.textContent = days;
+    hoursElement.textContent = String(hours).padStart(2, "0");
+    minutesElement.textContent = String(minutes).padStart(2, "0");
+    secondsElement.textContent = String(seconds).padStart(2, "0");
 }
+
+// #endregion
+
+
+/* =========================================
+   4. INITIALISATIE
+   ========================================= */
+
+// #region Initialisatie
+
+loadHeader();
 
 // Aftelklok onmiddellijk uitvoeren
 updateCountdown();
@@ -175,5 +209,3 @@ updateCountdown();
 setInterval(updateCountdown, 1000);
 
 // #endregion
-
-

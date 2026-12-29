@@ -233,7 +233,68 @@ function updateCountdown() {
 
 
 /* =========================================
-   5. INITIALISATIE
+   5. REKENINGNUMMER KOPIËREN
+   ========================================= */
+
+// #region Rekeningnummer kopiëren
+
+const copyAccountButton = document.getElementById("copy-account-button");
+
+if (copyAccountButton) {
+
+    copyAccountButton.addEventListener("click", async () => {
+
+        const accountNumber = document.getElementById("account-number").textContent.trim();
+        const feedback = document.getElementById("copy-feedback");
+
+        try {
+
+            // Eerst de moderne kopieermethode proberen
+            if (navigator.clipboard && window.isSecureContext) {
+
+                await navigator.clipboard.writeText(accountNumber);
+
+            } else {
+
+                // Alternatieve methode voor browsers die Clipboard API niet ondersteunen
+                const temporaryInput = document.createElement("textarea");
+
+                temporaryInput.value = accountNumber;
+                temporaryInput.style.position = "fixed";
+                temporaryInput.style.opacity = "0";
+
+                document.body.appendChild(temporaryInput);
+
+                temporaryInput.select();
+
+                const copied = document.execCommand("copy");
+
+                temporaryInput.remove();
+
+                if (!copied) {
+                    throw new Error("Kopiëren is niet gelukt.");
+                }
+            }
+
+            feedback.textContent = "Rekeningnummer gekopieerd!";
+            copyAccountButton.textContent = "Gekopieerd!";
+
+        } catch (error) {
+
+            feedback.textContent = "Kopiëren is niet gelukt. Selecteer het rekeningnummer handmatig.";
+            copyAccountButton.textContent = "Opnieuw proberen";
+
+        }
+
+    });
+
+}
+
+// #endregion
+
+
+/* =========================================
+   6. INITIALISATIE
    ========================================= */
 
 // #region Initialisatie

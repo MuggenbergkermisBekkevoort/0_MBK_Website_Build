@@ -1767,8 +1767,554 @@ a {
 
 /* #region 3. De Muggenbergse Stappers | DETAIL */
 
-.to-be-determined {
+/* Algemene pagina */
+
+.stappers-page {
+    background-color: var(--cream);
+}
+
+.stappers-page,
+.stappers-about,
+.stappers-activities,
+.stappers-federation,
+.stappers-benefits,
+.stappers-gallery,
+.stappers-join {
+    padding: var(--marge-rondom);
+}
+
+/* Introductie */
+
+.stappers-page-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 230px;
+    gap: 50px;
+    align-items: center;
+    margin-bottom: 45px;
+}
+
+.stappers-page-intro-text {
+    max-width: 800px;
+}
+
+.stappers-page-intro-text .eyebrow {
+    color: var(--red);
+}
+
+.stappers-page-intro-text h1 {
+    color: var(--blue);
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.stappers-page-lead {
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 18px;
+}
+
+.stappers-page-intro-text > p:not(.eyebrow) {
+    margin-bottom: 18px;
+}
+
+.stappers-page-intro-text .button {
+    margin-top: 15px;
+}
+
+.stappers-page-intro-logos {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+
+.stappers-page-intro-logos img {
+    display: block;
+    width: 100%;
+    max-width: 190px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 15px;
+}
+
+.stappers-page-hero-image {
+    width: 100%;
+    height: 420px;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.stappers-page-hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+
+/* Over onze vereniging */
+
+.stappers-about {
     background-color: white;
+}
+
+.stappers-about-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 55px;
+    align-items: center;
+}
+
+.stappers-about-image {
+    height: 420px;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.stappers-about-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.stappers-about-text .eyebrow {
+    color: var(--yellow);
+}
+
+.stappers-about-text h2 {
+    color: var(--blue);
+    margin-bottom: 22px;
+}
+
+.stappers-about-text p {
+    margin-bottom: 16px;
+}
+
+
+/* Activiteiten */
+
+.stappers-activities {
+    background-color: var(--cream);
+}
+
+.stappers-activities-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.stappers-activity-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: white;
+    border: 1px solid rgba(41, 41, 41, 0.18);
+    border-radius: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stappers-activity-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.10);
+}
+
+.stappers-activity-image {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+}
+
+.stappers-activity-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.stappers-activity-card:hover .stappers-activity-image img {
+    transform: scale(1.05);
+}
+
+.stappers-activity-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+    padding: 25px;
+}
+
+.stappers-activity-content h3 {
+    color: var(--blue);
+    font-size: 21px;
+    line-height: 1.3;
+    margin-bottom: 14px;
+}
+
+.stappers-activity-content p {
+    margin-bottom: 20px;
+}
+
+.stappers-activity-content .program-link {
+    margin-top: auto;
+}
+
+
+/* Wandelsport Vlaanderen */
+
+.stappers-federation {
+    background-color: var(--blue);
+    color: var(--cream);
+}
+
+.stappers-federation-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 60px;
+    align-items: center;
+}
+
+.stappers-federation-content .eyebrow {
+    color: var(--yellow);
+}
+
+.stappers-federation-content h2 {
+    color: var(--cream);
+    margin-bottom: 22px;
+}
+
+.stappers-federation-content p {
+    margin-bottom: 16px;
+}
+
+.stappers-federation-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background-color: white;
+    border-radius: 15px;
+}
+
+.stappers-federation-logo img {
+    display: block;
+    width: 100%;
+    max-width: 210px;
+    height: auto;
+    object-fit: contain;
+}
+
+.stappers-external-link {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 12px;
+    color: var(--yellow);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.stappers-external-link:hover {
+    color: var(--cream);
+    text-decoration: underline;
+}
+
+
+/* Voordelen */
+
+.stappers-benefits {
+    background-color: white;
+}
+
+.stappers-benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.stappers-benefit {
+    padding: 25px;
+    background-color: var(--cream);
+    border-radius: 12px;
+    border-bottom: 4px solid var(--yellow);
+}
+
+.stappers-benefit-number {
+    display: block;
+    color: var(--red);
+    font-size: 27px;
+    font-weight: 900;
+    margin-bottom: 15px;
+}
+
+.stappers-benefit h3 {
+    color: var(--blue);
+    font-size: 18px;
+    line-height: 1.35;
+    margin-bottom: 12px;
+}
+
+.stappers-benefit p {
+    font-size: 14px;
+}
+
+.stappers-benefits-more {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 35px;
+    padding: 25px;
+    background-color: var(--cream);
+    border-radius: 12px;
+}
+
+.stappers-benefits-more p {
+    font-weight: 700;
+}
+
+.stappers-benefits-more a {
+    color: var(--red);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.stappers-benefits-more a:hover {
+    color: var(--orange);
+    text-decoration: underline;
+}
+
+
+/* Fotogalerij */
+
+.stappers-gallery {
+    background-color: var(--cream);
+}
+
+.stappers-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.stappers-gallery-grid img {
+    display: block;
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+
+/* Lid worden */
+
+.stappers-join {
+    background-color: var(--yellow);
+    text-align: center;
+}
+
+.stappers-join-content {
+    max-width: 850px;
+}
+
+.stappers-join .eyebrow {
+    color: var(--red);
+    font-weight: 700;
+}
+
+.stappers-join h2 {
+    color: var(--blue);
+    margin-bottom: 20px;
+}
+
+.stappers-join-content > p:not(.eyebrow) {
+    margin-bottom: 15px;
+}
+
+.stappers-join .button {
+    margin-top: 20px;
+}
+
+.stappers-join-link {
+    display: block;
+    margin-top: 22px;
+    color: var(--blue);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.stappers-join-link:hover {
+    text-decoration: underline;
+}
+
+
+/* Tablets */
+
+@media (max-width: 1000px) {
+
+    .stappers-page,
+    .stappers-about,
+    .stappers-activities,
+    .stappers-federation,
+    .stappers-benefits,
+    .stappers-gallery,
+    .stappers-join {
+        padding: var(--marge-rondom-mobile1000);
+    }
+
+    .stappers-page-intro {
+        grid-template-columns: minmax(0, 1fr) 170px;
+        gap: 30px;
+    }
+
+    .stappers-page-intro-logos img {
+        max-width: 150px;
+    }
+
+    .stappers-page-hero-image {
+        height: 350px;
+    }
+
+    .stappers-about-layout {
+        gap: 30px;
+    }
+
+    .stappers-about-image {
+        height: 350px;
+    }
+
+    .stappers-activities-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stappers-benefits-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stappers-federation-layout {
+        grid-template-columns: minmax(0, 1fr) 190px;
+        gap: 30px;
+    }
+
+    .stappers-gallery-grid img {
+        height: 220px;
+    }
+
+}
+
+
+/* Smartphones */
+
+@media (max-width: 760px) {
+
+    .stappers-page,
+    .stappers-about,
+    .stappers-activities,
+    .stappers-federation,
+    .stappers-benefits,
+    .stappers-gallery,
+    .stappers-join {
+        padding: var(--marge-rondom-mobile760);
+    }
+
+    .stappers-page-intro {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 25px;
+        margin-bottom: 30px;
+    }
+
+    .stappers-page-intro-text h1 {
+        font-size: clamp(32px, 8vw, 44px);
+    }
+
+    .stappers-page-lead {
+        font-size: 18px;
+    }
+
+    .stappers-page-intro-logos {
+        flex-direction: row;
+        justify-content: center;
+        gap: 35px;
+    }
+
+    .stappers-page-intro-logos img {
+        max-width: 120px;
+        max-height: 100px;
+    }
+
+    .stappers-page-hero-image {
+        height: 250px;
+        border-radius: 10px;
+    }
+
+    .stappers-about-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .stappers-about-image {
+        height: 250px;
+    }
+
+    .stappers-activities-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .stappers-activity-image {
+        height: 220px;
+    }
+
+    .stappers-activity-content {
+        padding: 22px;
+    }
+
+    .stappers-federation-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .stappers-federation-logo {
+        max-width: 220px;
+        margin: 0 auto;
+    }
+
+    .stappers-benefits-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .stappers-benefit {
+        padding: 22px;
+    }
+
+    .stappers-benefits-more {
+        padding: 20px;
+    }
+
+    .stappers-gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .stappers-gallery-grid img {
+        height: 160px;
+    }
+
+    .stappers-gallery-grid img:last-child {
+        grid-column: 1 / -1;
+        height: 210px;
+    }
+
+    .stappers-join-link {
+        line-height: 1.6;
+    }
+
 }
 
 /* #endregion */
@@ -2448,6 +2994,7 @@ a {
 .site-footer {
     background-color: var(--anthracite);
     color: var(--cream);
+    border-top: 5px solid var(--red);
 }
 
 .footer-content {

@@ -1,19 +1,145 @@
 <footer class="site-footer" id="contact">
+
     <div class="container footer-content">
 
-        <div>
+        <!-- Organisatie -->
+
+        <div class="footer-brand">
+            <div class="footer-brand-top">
+                <img
+                    src="images/logo/muggenbergkermis-logo.webp"
+                    alt="Logo van Muggenbergkermis"
+                    class="footer-logo">
+
+                <div class="footer-socials">
+
+                    <a href="https://www.facebook.com/muggenbergkermis"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Volg Muggenbergkermis op Facebook">
+                        <img
+                            src="images/socials/facebook-muggenbergkermis.svg"
+                            alt="">
+
+                    </a>
+
+                    <a href="https://www.instagram.com/muggenbergkermis"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Volg Muggenbergkermis op Instagram">
+                        <img
+                            src="images/socials/instagram-muggenbergkermis.svg"
+                            alt="">
+
+                    </a>
+                </div>
+            </div>
+
             <h2>Muggenbergkermis</h2>
-            <p>Een dorp. Een traditie. Een feest.</p>
+
+            <div class="footer-address">
+                <a
+                    href="https://www.google.com/maps/search/?api=1&query=50.911421%2C4.951599"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="footer-address-box"
+                    aria-label="Bekijk Muggenbergkermis op Google Maps">
+
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                        <circle cx="12" cy="10" r="2.5"/>
+                    </svg>
+
+                    <span>Feesttent Tiensebaan, 3461 Bekkevoort</span>
+
+                </a>
+            </div>
+
+            <div class="footer-map-options" aria-label="Open locatie in een kaartapp">
+
+                <a
+                    href="https://maps.apple.com/?ll=50.911421,4.951599&q=Muggenbergkermis"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Open in Apple Kaarten"
+                    title="Apple Kaarten">
+                    <img src="images/socials/apple-maps.svg" alt="">
+                </a>
+
+                <a
+                    href="https://waze.com/ul?ll=50.911421%2C4.951599&navigate=yes"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Open in Waze"
+                    title="Waze">
+                    <img src="images/socials/waze.svg" alt="">
+                </a>
+
+                <a
+                    href="https://www.google.com/maps/search/?api=1&query=50.911421%2C4.951599"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Open in Google Maps"
+                    title="Google Maps">
+                    <img src="images/socials/google-maps.svg" alt="">
+                </a>
+
+            </div>
         </div>
 
-        <div>
-            <p>Bekkevoort</p>
-            <p>Contactgegevens volgen binnenkort.</p>
+        <div class="footer-info-group">
+
+            <div class="footer-contact">
+                <h3>Contact</h3>
+
+                <p><strong>Organisatie:</strong></p>
+                <p>De Muggenbergvrienden vzw</p>
+
+                <p><strong>E-mail:</strong></p>
+                <p>
+                    <a href="mailto:muggenbergkermis@gmail.com">
+                        muggenbergkermis@gmail.com
+                    </a>
+                </p>
+
+                <p><strong>Telefoon:</strong></p>
+                <p>
+                    <a href="tel:+32496723082">
+                        +32 496 72 30 82
+                    </a>
+                </p>
+            </div>
+
+
+            <div class="footer-links">
+                <h3>Ontdek meer</h3>
+
+                <a href="programma.html">Programma</a>
+                <a href="de-muggenbergse-stappers.html">De Muggenbergse Stappers</a>
+                <a href="vorige-edities.html">Vorige edities</a>
+                <a href="sponsors.html">Sponsors</a>
+                <a href="contact.html">Contact</a>
+            </div>
         </div>
 
     </div>
 
     <div class="footer-bottom">
-        <p>© Muggenbergkermis – Alle rechten voorbehouden</p>
+        <p>
+            Elk eerste weekend van september.
+            | |
+            Een dorp. Een traditie. Een feest. </p>
+        <p> © De Muggenbergvrienden vzw – 2026 – Alle rechten voorbehouden </p>
     </div>
+
 </footer>

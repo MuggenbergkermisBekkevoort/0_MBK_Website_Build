@@ -7,7 +7,7 @@
    1. CENTRALE HEADER INLADEN
    ========================================= */
 
-// #region Centrale header
+// #region 1. Centrale header
 
 async function loadHeader() {
 
@@ -58,7 +58,7 @@ async function loadHeader() {
    2. CENTRALE FOOTER INLADEN
    ========================================= */
 
-// #region Centrale footer
+// #region 2. Centrale footer
 
 async function loadFooter() {
 
@@ -96,7 +96,7 @@ async function loadFooter() {
    3. MOBIELE NAVIGATIE
    ========================================= */
 
-// #region Mobiele navigatie
+// #region 3. Mobiele navigatie
 
 function initializeMobileNavigation() {
 
@@ -155,7 +155,7 @@ function initializeMobileNavigation() {
    4. AFTELKLOK
    ========================================= */
 
-// #region Aftelklok
+// #region 4. Aftelklok
 
 function getNextEventDate() {
 
@@ -236,7 +236,7 @@ function updateCountdown() {
    5. REKENINGNUMMER KOPIËREN
    ========================================= */
 
-// #region Rekeningnummer kopiëren
+// #region 5. Rekeningnummer kopiëren
 
 const copyAccountButton = document.getElementById("copy-account-button");
 
@@ -297,7 +297,7 @@ if (copyAccountButton) {
    6. INITIALISATIE
    ========================================= */
 
-// #region Initialisatie
+// #region 6. Initialisatie
 
 loadHeader();
 loadFooter();

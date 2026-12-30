@@ -80,7 +80,25 @@ async function loadFooter() {
             throw new Error("De footer kon niet worden geladen.");
         }
 
-        const footerHTML = await response.text();
+        let footerHTML = await response.text();
+
+        // Paden aanpassen voor pagina's in de submap programma
+        if (isProgrammaPagina) {
+
+            // Afbeeldingen
+            footerHTML = footerHTML.replaceAll(
+                'src="images/',
+                'src="../images/'
+            );
+
+            // Interne navigatielinks
+            footerHTML = footerHTML.replaceAll('href="programma.html', 'href="../programma.html');
+            footerHTML = footerHTML.replaceAll('href="de-muggenbergse-stappers.html', 'href="../de-muggenbergse-stappers.html');
+            footerHTML = footerHTML.replaceAll('href="vorige-edities.html', 'href="../vorige-edities.html');
+            footerHTML = footerHTML.replaceAll('href="sponsors.html', 'href="../sponsors.html');
+            footerHTML = footerHTML.replaceAll('href="contact.html', 'href="../contact.html');
+            footerHTML = footerHTML.replaceAll('href="privacy.html', 'href="../privacy.html');
+        }
 
         footerContainer.innerHTML = footerHTML;
 

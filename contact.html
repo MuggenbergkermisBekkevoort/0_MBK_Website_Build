@@ -13,9 +13,10 @@
     <meta property="og:locale" content="nl_BE">
     <meta property="og:site_name" content="Muggenbergkermis">
     <meta property="og:title" content="Contact | Muggenbergkermis">
-    <meta property="og:description" content="Neem contact op met de organisatie van Muggenbergkermis in Bekkevoort. Bekijk binnenkort hier de contactgegevens en praktische informatie.">
+    <meta property="og:description" content="Neem contact op met de organisatie van Muggenbergkermis in Bekkevoort. Bekijk hier de contactgegevens en praktische informatie.">
 
     <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 
@@ -31,7 +32,276 @@
     <!-- #region Contact -->
     <main>
 
-        <!-- De inhoud van deze pagina wordt hier opgebouwd. -->
+        <section class="contact-page section-padding page-content">
+            <div class="container">
+
+                <div class="section-heading">
+                    <p class="eyebrow">WIJ HELPEN JE GRAAG VERDER</p>
+                    <h1>Neem contact met ons op</h1>
+                    <p>
+                        Heb je een vraag over Muggenbergkermis, onze activiteiten
+                        of wil je graag meer informatie?
+                        <br>
+                        Neem gerust contact met ons op via onderstaande gegevens
+                        of stuur ons een bericht via het contactformulier.
+                    </p>
+                </div>
+
+                <div class="contact-layout">
+
+                    <!-- Contactgegevens -->
+
+                    <div class="contact-details">
+
+                        <h2>Contactgegevens</h2>
+
+                        <div class="contact-detail-item">
+                            <h3>Organisatie</h3>
+                            <p>De Muggenbergvrienden vzw</p>
+                        </div>
+
+                        <div class="contact-detail-item">
+                            <h3>E-mailadres</h3>
+                            <a href="mailto:muggenbergkermis@gmail.com">
+                                muggenbergkermis@gmail.com
+                            </a>
+                        </div>
+
+                        <div class="contact-detail-item">
+                            <h3>Telefoonnummer</h3>
+                            <a href="tel:+32496723082">
+                                +32 496 72 30 82
+                            </a>
+                        </div>
+
+                        <div class="contact-detail-item">
+                            <h3>Locatie</h3>
+                            <p>Feesttent Tiensebaan, 3461 Bekkevoort</p>
+                        </div>
+
+                        <div class="contact-detail-item">
+                            <h3>Wanneer?</h3>
+                            <p>Elk eerste weekend van september</p>
+                        </div>
+
+                        <div class="contact-socials">
+                            <h3>Volg ons ook op</h3>
+
+                            <a href="https://www.facebook.com/muggenbergkermis"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Volg Muggenbergkermis op Facebook">
+
+                                <span>Facebook</span>
+                                <img src="images/socials/facebook-muggenbergkermis.svg"
+                                    alt=""
+                                    aria-hidden="true">
+                            </a>
+
+                            <a href="https://www.instagram.com/muggenbergkermis"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Volg Muggenbergkermis op Instagram">
+
+                                <span>Instagram</span>
+                                <img src="images/socials/instagram-muggenbergkermis.svg"
+                                    alt=""
+                                    aria-hidden="true">
+                            </a>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Contactformulier -->
+
+                    <div class="contact-form-wrapper">
+
+                        <h2>Stuur ons een bericht</h2>
+
+                        <p class="contact-form-intro">
+                            Vul het onderstaande formulier in.
+                            We nemen zo snel mogelijk contact met je op.
+                        </p>
+
+                        <form id="contact-form" class="contact-form">
+
+                            <div class="form-group">
+                                <label for="contact-name">Naam *</label>
+                                <input
+                                    type="text"
+                                    id="contact-name"
+                                    name="name"
+                                    placeholder="Je naam"
+                                    autocomplete="name"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contact-email">E-mailadres *</label>
+                                <input
+                                    type="email"
+                                    id="contact-email"
+                                    name="email"
+                                    placeholder="naam@voorbeeld.be"
+                                    autocomplete="email"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contact-phone">Telefoonnummer</label>
+                                <input
+                                    type="tel"
+                                    id="contact-phone"
+                                    name="phone"
+                                    placeholder="Je telefoonnummer"
+                                    autocomplete="tel">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contact-subject">Onderwerp *</label>
+                                <select
+                                    id="contact-subject"
+                                    name="subject"
+                                    required>
+                                    <option value="" disabled selected>
+                                        Kies een onderwerp
+                                    </option>
+                                    <option value="Algemene vraag">Algemene vraag</option>
+                                    <option value="Programma en activiteiten">Programma en activiteiten</option>
+                                    <option value="Wandeling">Wandeling</option>
+                                    <option value="Sponsoring">Sponsoring</option>
+                                    <option value="Samenwerking">Samenwerking</option>
+                                    <option value="Andere vraag">Andere vraag</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contact-message">Bericht *</label>
+                                <textarea
+                                    id="contact-message"
+                                    name="message"
+                                    rows="6"
+                                    placeholder="Typ hier je bericht..."
+                                    required></textarea>
+                            </div>
+
+                            <!-- Spambeveiliging: honeypot -->
+                            <div class="form-honeypot" aria-hidden="true">
+                                <label for="contact-website">Laat dit veld leeg</label>
+                                <input
+                                    type="text"
+                                    id="contact-website"
+                                    name="_honey"
+                                    tabindex="-1"
+                                    autocomplete="off">
+                            </div>
+
+                            <button type="submit" class="button button-primary contact-submit">
+                                Bericht verzenden
+                                <span aria-hidden="true">→</span>
+                            </button>
+
+                            <p
+                                id="contact-form-feedback"
+                                class="contact-form-feedback"
+                                role="status"
+                                aria-live="polite">
+                            </p>
+
+                            <p class="contact-privacy-notice">
+                                We gebruiken je gegevens om je bericht te behandelen en contact
+                                met je op te nemen. Meer informatie vind je in onze
+                                <a href="privacy.html">privacyverklaring</a>.
+                            </p>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+                <!-- Locatie en kaart -->
+
+                <div class="contact-location">
+
+                    <!-- Locatiegegevens -->
+
+                    <div class="contact-location-heading">
+                        <p class="eyebrow">BEZOEK ONS</p>
+                        <h2>Waar vind je ons?</h2>
+                        <p>
+                            Je vindt Muggenbergkermis aan de feesttent
+                            ter hoogte van Tiensebaan 10, <strong>3461</strong> Bekkevoort.
+                        </p>
+                    </div>
+
+                    <!-- Kaart en navigatie-apps -->
+
+                    <div class="contact-location-layout">
+
+                        <!-- Google Maps -->
+
+                        <div class="contact-map">
+                            <iframe
+                                src="https://www.google.com/maps?q=50.911421,4.951599&output=embed"
+                                title="Locatie van Muggenbergkermis op Google Maps"
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+
+                        <!-- Navigatie-apps -->
+
+                        <div class="contact-route">
+
+                            <h4>Plan je route in je favoriete navigatie-app door op één van onderstaande icoontjes te klikken.</h3>
+
+
+
+                            <div class="contact-map-links">
+
+                                <a href="https://maps.apple.com/?ll=50.911421,4.951599&q=Muggenbergkermis"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Open Muggenbergkermis in Apple Kaarten">
+
+                                    <img src="images/socials/apple-maps.svg"
+                                        alt=""
+                                        aria-hidden="true">
+                                </a>
+
+                                <a href="https://www.google.com/maps/search/?api=1&query=50.911421%2C4.951599"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Open Muggenbergkermis in Google Maps">
+
+                                    <img src="images/socials/google-maps.svg"
+                                        alt=""
+                                        aria-hidden="true">
+                                </a>
+
+                                <a href="https://waze.com/ul?ll=50.911421%2C4.951599&navigate=yes"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Navigeer naar Muggenbergkermis met Waze">
+
+                                    <img src="images/socials/waze.svg"
+                                        alt=""
+                                        aria-hidden="true">
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
 
     </main>
     <!-- #endregion -->

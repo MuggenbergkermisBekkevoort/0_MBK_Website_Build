@@ -476,8 +476,9 @@ a {
 
 .hero-actions {
     display: flex;
-    align-items: center;
-    gap: 15px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 30px;
 }
 
 .button {
@@ -485,7 +486,9 @@ a {
     align-items: center;
     gap: 14px;
 
-    padding: 16px 27px;
+    width: 250px;
+
+    padding: 20px;
 
     border-radius: 4px;
 
@@ -547,6 +550,62 @@ a {
 
 /* Mobiele weergave */
 
+@media (max-width: 1000px) and (orientation: landscape) {
+
+    .hero {
+        min-height: 500px;
+        background-position: 25% 75%;
+    }
+
+    .hero-content {
+        width: min(100% - 32px, var(--container-width));
+        min-width: 0;
+        padding-top: 65px;
+        padding-bottom: 100px;
+    }
+
+    .hero h1 {
+        width: 100%;
+        min-width: 0;
+        font-size: clamp(28px, 8vw, 58px);
+        letter-spacing: -2px;
+        white-space: nowrap;
+    }
+
+    .hero-label {
+        font-size: 11px;
+        letter-spacing: 3px;
+        gap: 8px;
+    }
+
+    .hero-subtitle {
+        max-width: 100%;
+        font-size: clamp(16px, 4vw, 23px);
+    }
+
+    .hero-actions {
+        flex-wrap: wrap;
+        max-width: 100%;
+        gap: 15px;
+    }
+
+    .button {
+        max-width: 100%;
+        font-size: 12px;
+        padding: 15px;
+    }
+
+    .hero-bottom {
+        gap: 10px;
+        font-size: 9px;
+        letter-spacing: 1px;
+        padding: 17px 10px;
+        flex-wrap: wrap;
+    }
+}
+
+/* Mobiele weergave */
+
 @media (max-width: 760px) {
 
     .hero {
@@ -583,10 +642,13 @@ a {
     .hero-actions {
         flex-wrap: wrap;
         max-width: 100%;
+        gap: 15px;
     }
 
     .button {
         max-width: 100%;
+        font-size: 12px;
+        padding: 15px;
     }
 
     .hero-bottom {
@@ -1183,6 +1245,7 @@ a {
     max-width: 100%;
     height: auto;
     object-fit: contain;
+    border-radius: 10px;
 }
 
 /* Knop onder tekst en logo's */
@@ -1743,8 +1806,628 @@ a {
 
 /* #region 6. Contact | DETAIL */
 
-.to-be-determined {
+.contact-page {
+    padding: var(--marge-rondom);
+}
+
+.contact-page .section-heading {
+    max-width: none;
+    width: 100%;
+    margin: 0 auto 45px;
+}
+
+.contact-page .section-heading p:first-child {
+    color: var(--red);
+}
+
+.contact-page .section-heading p:last-child {
+    max-width: none;
+    margin: 0;
+}
+
+/* Indeling contactgegevens en formulier */
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 30px;
+    align-items: stretch;
+}
+
+/* Algemene kaarten */
+
+.contact-details,
+.contact-form-wrapper {
+    padding: 35px;
     background-color: white;
+    border: 1px solid rgba(41, 41, 41, 0.25);
+    border-radius: 15px;
+}
+
+.contact-details h2,
+.contact-form-wrapper h2 {
+    color: var(--blue);
+    margin-bottom: 25px;
+}
+
+/* Contactgegevens */
+
+.contact-detail-item {
+    margin-bottom: 20px;
+}
+
+.contact-detail-item h3,
+.contact-socials h3 {
+    font-size: 15px;
+    color: var(--anthracite);
+    margin-bottom: 4px;
+}
+
+.contact-detail-item p,
+.contact-detail-item a {
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.contact-detail-item a {
+    color: var(--red);
+    text-decoration: none;
+}
+
+.contact-detail-item a:hover {
+    text-decoration: underline;
+}
+
+/* Sociale media */
+
+.contact-socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px 30px;
+    margin-top: 25px;
+}
+
+.contact-socials h3 {
+    width: 100%;
+    margin-bottom: 0;
+}
+
+.contact-socials a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--red);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.contact-socials img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+}
+
+.contact-socials a:hover {
+    color: var(--orange);
+    transform: translateY(-4px);
+}
+
+.contact-socials a:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 5px;
+    border-radius: 4px;
+}
+
+/* Formulier */
+
+.contact-form-intro {
+    margin-top: -12px;
+    margin-bottom: 25px;
+    font-size: 15px;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--anthracite);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px 15px;
+
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--anthracite);
+
+    background-color: var(--cream);
+    border: 1px solid rgba(41, 41, 41, 0.3);
+    border-radius: 7px;
+
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.form-group textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(195, 44, 36, 0.12);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #777;
+}
+
+/* Honeypot */
+
+.form-honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+/* Verzendknop */
+
+.contact-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    cursor: pointer;
+}
+
+.contact-submit:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+/* Feedback */
+
+.contact-form-feedback {
+    min-height: 24px;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.contact-form-feedback.success {
+    color: #24743c;
+}
+
+.contact-form-feedback.error {
+    color: var(--red);
+}
+
+/* Privacyvermelding contactformulier */
+
+.contact-privacy-notice {
+    margin-top: -8px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #666;
+}
+
+.contact-privacy-notice a {
+    color: var(--red);
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.contact-privacy-notice a:hover {
+    color: var(--orange);
+    text-decoration: underline;
+}
+
+/* Locatie */
+
+.contact-location-heading {
+    width: 100%;
+    margin: 30px 0;
+    text-align: center;
+}
+
+.contact-location-heading h2 {
+    color: var(--blue);
+    margin-bottom: 8px;
+}
+
+.contact-location-heading p:first-child {
+    color: var(--red);
+}
+
+.contact-location-heading p:last-child {
+    font-size: 15px;
+}
+
+/* Indeling kaart en routeplanner */
+
+.contact-location-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+    gap: 30px;
+    align-items: center;
+}
+
+/* Google Maps */
+
+.contact-map {
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+    border-radius: 15px;
+    border: 1px solid rgba(41, 41, 41, 0.25);
+}
+
+.contact-map iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* Routeplanner */
+
+.contact-route {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 5px;
+}
+
+.contact-route h4 {
+    font-size: 15px;
+    margin-bottom: 28px;
+}
+
+.contact-route p {
+    max-width: 100%;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+/* Navigatie-apps */
+
+.contact-map-links {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.contact-map-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 150px;
+    height: 75px;
+
+    transition: transform 0.4s ease;
+}
+
+.contact-map-links img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.contact-map-links a:hover {
+    transform: translateY(-5px) scale(1.2);
+}
+
+.contact-map-links a:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 5px;
+    border-radius: 8px;
+}
+
+/* Tablets */
+
+@media (max-width: 1000px) {
+
+    .contact-page {
+        padding: var(--marge-rondom-mobile1000);
+    }
+
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-details,
+    .contact-form-wrapper {
+        padding: 30px;
+    }
+
+    .contact-location {
+        margin-top: 35px;
+    }
+
+    .contact-location-layout {
+        gap: 20px;
+    }
+
+    .contact-map {
+        height: 350px;
+    }
+
+    .contact-route {
+        padding: 15px;
+    }
+
+    .contact-map-links {
+        gap: 0;
+    }
+
+}
+
+/* Smartphones */
+
+@media (max-width: 760px) {
+
+    .contact-page {
+        padding: var(--marge-rondom-mobile760);
+    }
+
+    .contact-page .section-heading {
+        margin-bottom: 30px;
+    }
+
+    .contact-layout {
+        gap: 20px;
+    }
+
+    .contact-details,
+    .contact-form-wrapper {
+        padding: 24px 20px;
+    }
+
+    .contact-details h2,
+    .contact-form-wrapper h2 {
+        margin-bottom: 20px;
+    }
+
+    .contact-location {
+        margin-top: 30px;
+    }
+
+    .contact-location-heading {
+        margin-bottom: 25px;
+    }
+
+    .contact-location-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .contact-map {
+        height: 320px;
+        border-radius: 10px;
+    }
+
+    .contact-route {
+        padding: 10px 0;
+    }
+
+    .contact-route h3 {
+        font-size: 20px;
+        margin-bottom: 10px;
+    }
+
+    .contact-route p {
+        margin-bottom: 20px;
+    }
+
+    .contact-map-links {
+        gap: 10px;
+    }
+}
+
+/* #endregion */
+
+
+/* =========================================
+   7. PRIVACY | DETAIL
+   ========================================= */
+
+/* #region 7. Privacy | DETAIL */
+
+.privacy-page {
+    padding: var(--marge-rondom);
+}
+
+.privacy-page .section-heading {
+    max-width: 850px;
+    margin: 0 auto 50px;
+}
+
+.privacy-page .section-heading p:first-child {
+    color: var(--red);
+}
+
+.privacy-page .section-heading p:last-child {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Inhoud */
+
+.privacy-content {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 45px 50px;
+
+    background-color: white;
+    border: 1px solid rgba(41, 41, 41, 0.2);
+    border-radius: 15px;
+}
+
+/* Afzonderlijke onderdelen */
+
+.privacy-section {
+    margin-bottom: 38px;
+}
+
+.privacy-section:last-child {
+    margin-bottom: 0;
+}
+
+.privacy-section h2 {
+    margin-bottom: 15px;
+    color: var(--blue);
+    font-size: 22px;
+}
+
+.privacy-section h3 {
+    margin-top: 20px;
+    margin-bottom: 8px;
+    color: var(--anthracite);
+    font-size: 17px;
+}
+
+.privacy-section p {
+    margin-bottom: 12px;
+}
+
+.privacy-section ul {
+    margin: 12px 0 18px 22px;
+}
+
+.privacy-section li {
+    margin-bottom: 7px;
+    padding-left: 5px;
+}
+
+/* Links */
+
+.privacy-section a {
+    color: var(--red);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.privacy-section a:hover {
+    text-decoration: underline;
+}
+
+/* Contactgegevens */
+
+.privacy-info {
+    margin: 20px 0;
+    padding: 22px 25px;
+
+    background-color: var(--cream);
+    border-left: 4px solid var(--orange);
+    border-radius: 5px;
+}
+
+.privacy-info p {
+    margin-bottom: 5px;
+}
+
+.privacy-info p:last-child {
+    margin-bottom: 0;
+}
+
+/* Laatste update */
+
+.privacy-updated {
+    margin-top: 45px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(41, 41, 41, 0.2);
+    text-align: right;
+}
+
+.privacy-updated p {
+    margin: 0;
+    color: #777;
+    font-size: 13px;
+}
+
+/* Tablets */
+
+@media (max-width: 1000px) {
+
+    .privacy-page {
+        padding: var(--marge-rondom-mobile1000);
+    }
+
+    .privacy-content {
+        padding: 35px;
+    }
+
+}
+
+/* Smartphones */
+
+@media (max-width: 760px) {
+
+    .privacy-page {
+        padding: var(--marge-rondom-mobile760);
+    }
+
+    .privacy-page .section-heading {
+        margin-bottom: 30px;
+    }
+
+    .privacy-content {
+        padding: 25px 20px;
+        border-radius: 10px;
+    }
+
+    .privacy-section {
+        margin-bottom: 30px;
+    }
+
+    .privacy-section h2 {
+        font-size: 19px;
+    }
+
+    .privacy-section h3 {
+        font-size: 16px;
+    }
+
+    .privacy-info {
+        padding: 18px;
+    }
+
+    .privacy-updated {
+        margin-top: 30px;
+    }
+
 }
 
 /* #endregion */
@@ -1979,7 +2662,7 @@ a {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 11px;
+    gap: 5px;
 }
 
 .footer-links h3 {

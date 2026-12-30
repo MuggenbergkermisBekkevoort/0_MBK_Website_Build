@@ -294,10 +294,103 @@ if (copyAccountButton) {
 
 
 /* =========================================
-   6. INITIALISATIE
+   6. CONTACTFORMULIER
    ========================================= */
 
-// #region 6. Initialisatie
+// #region 6. Contactformulier
+
+const contactForm = document.getElementById("contact-form");
+
+if (contactForm) {
+
+    // EmailJS initialiseren
+    emailjs.init({
+        publicKey: "aksOJvL5Vlvd_m_u-"
+    });
+
+    contactForm.addEventListener("submit", async event => {
+
+        event.preventDefault();
+
+        const submitButton = contactForm.querySelector(
+            'button[type="submit"]'
+        );
+
+        const feedback = document.getElementById(
+            "contact-form-feedback"
+        );
+
+        const honeypot = contactForm.querySelector(
+            '[name="_honey"]'
+        );
+
+        // Spambeveiliging: verborgen veld moet leeg blijven
+        if (honeypot && honeypot.value.trim() !== "") {
+            return;
+        }
+
+        // Knop tijdelijk uitschakelen
+        submitButton.disabled = true;
+        submitButton.textContent = "Bericht wordt verzonden...";
+
+        feedback.textContent = "";
+        feedback.className = "contact-form-feedback";
+
+        try {
+
+            // Bericht versturen via EmailJS
+            // De gekoppelde Auto-Reply verstuurt automatisch
+            // de bevestigingsmail naar de bezoeker.
+
+            await emailjs.sendForm(
+                "service_t8ctgtq",
+                "template_9r21fuh",
+                contactForm
+            );
+
+            // Succesmelding
+            feedback.textContent =
+                "Bedankt voor je bericht! We hebben het goed ontvangen. Controleer eventueel je spamfolder als je geen bevestigingsmail ontvangt!";
+
+            feedback.classList.add("success");
+
+            // Formulier leegmaken
+            contactForm.reset();
+
+        } catch (error) {
+
+            console.error(
+                "Fout bij verzenden contactformulier:",
+                error
+            );
+
+            feedback.textContent =
+                "Er liep iets mis bij het verzenden. Probeer het opnieuw of neem rechtstreeks contact met ons op via e-mail.";
+
+            feedback.classList.add("error");
+
+        } finally {
+
+            // Verzendknop herstellen
+            submitButton.disabled = false;
+
+            submitButton.innerHTML =
+                'Bericht verzenden <span aria-hidden="true">→</span>';
+
+        }
+
+    });
+
+}
+
+// #endregion
+
+
+/* =========================================
+   7. INITIALISATIE
+   ========================================= */
+
+// #region 7. Initialisatie
 
 loadHeader();
 loadFooter();

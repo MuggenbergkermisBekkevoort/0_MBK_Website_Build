@@ -77,21 +77,21 @@
                 </a>
 
                 <a
-                    href="https://waze.com/ul?ll=50.911421%2C4.951599&navigate=yes"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Open in Waze"
-                    title="Waze">
-                    <img src="images/socials/waze.svg" alt="">
-                </a>
-
-                <a
                     href="https://www.google.com/maps/search/?api=1&query=50.911421%2C4.951599"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Open in Google Maps"
                     title="Google Maps">
                     <img src="images/socials/google-maps.svg" alt="">
+                </a>
+
+                <a
+                    href="https://waze.com/ul?ll=50.911421%2C4.951599&navigate=yes"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Open in Waze"
+                    title="Waze">
+                    <img src="images/socials/waze.svg" alt="">
                 </a>
 
             </div>
@@ -129,6 +129,7 @@
                 <a href="vorige-edities.html">Vorige edities</a>
                 <a href="sponsors.html">Sponsors</a>
                 <a href="contact.html">Contact</a>
+                <a href="privacy.html">Privacyverklaring</a>
             </div>
         </div>
 

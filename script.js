@@ -30,7 +30,7 @@ const maintenanceSettings = {
 
     // Overige pagina's
     "de-muggenbergse-stappers": false,
-    "vorige-edities": true,
+    "vorige-edities": false,
     "sponsors": false
 
 };
@@ -468,30 +468,29 @@ if (contactForm) {
 
 
 /* =========================================
-   7. SPONSOR-SLIDER
+   7. HORIZONTALE SLIDERS
    ========================================= */
 
-// #region 7. Sponsor-slider
+// #region 7. Horizontale sliders
 
-function updateSponsorScrollbar() {
+function updateSliderScrollbar(sliderSelector, scrollbarSelector, thumbSelector) {
 
-    const slider = document.querySelector(".sponsor-slider");
-    const track = document.querySelector(".sponsor-slider-track");
-    const scrollbar = document.querySelector(".sponsor-scrollbar");
-    const thumb = document.querySelector(".sponsor-scrollbar-thumb");
-    const debug = document.getElementById("sponsor-debug");
+    const slider = document.querySelector(sliderSelector);
+    const scrollbar = document.querySelector(scrollbarSelector);
+    const thumb = document.querySelector(thumbSelector);
 
-    if (!slider || !track || !scrollbar || !thumb) return;
+    if (!slider || !scrollbar || !thumb) return;
 
     const update = () => {
 
         const maxScroll = slider.scrollWidth - slider.clientWidth;
-
         const scrollbarWidth = scrollbar.clientWidth;
+
+        const visibleRatio = slider.clientWidth / slider.scrollWidth;
 
         const thumbWidth = Math.max(
             40,
-            scrollbarWidth * (slider.clientWidth / slider.scrollWidth)
+            scrollbarWidth * visibleRatio
         );
 
         thumb.style.width = `${thumbWidth}px`;
@@ -504,51 +503,110 @@ function updateSponsorScrollbar() {
 
         thumb.style.left = `${progress * maxPosition}px`;
 
-        if (debug) {
-
-            const styles = window.getComputedStyle(track);
-
-            const positions = [...track.children].map((sponsor, index) => {
-                const rect = sponsor.getBoundingClientRect();
-
-                return `
-                    Sponsor ${index + 1}:
-                    links ${rect.left.toFixed(1)}px |
-                    rechts ${rect.right.toFixed(1)}px |
-                    breedte ${rect.width.toFixed(1)}px
-                `;
-            });
-
-//            debug.innerHTML = `
-//              <strong>SPONSOR SLIDER - POSITION DEBUG</strong><br><br>
-//
-//                Trackbreedte: ${track.scrollWidth}px<br>
-//                Sliderbreedte: ${slider.clientWidth}px<br>
-//                Track gap: ${styles.gap}<br>
-//                Track justify-content: ${styles.justifyContent}<br>
-//                Track flex-wrap: ${styles.flexWrap}<br>
-//                Track width: ${styles.width}<br><br>
-//
-//                <strong>Posities sponsorblokken:</strong><br>
-//                ${positions.join("<br>")}
-//            `;
-        }
     };
 
     slider.addEventListener("scroll", update, { passive: true });
+
     window.addEventListener("resize", update);
 
     update();
+
 }
 
 // #endregion
 
 
 /* =========================================
-   8. INITIALISATIE
+   8. FILTER VORIGE EDITIES
    ========================================= */
 
-// #region 8. Initialisatie
+// #region 8. Filter vorige edities
+
+function initializeEditionGallery() {
+
+    const yearFilter = document.querySelector("#edition-year");
+    const activityFilter = document.querySelector("#edition-activity");
+
+    const gallery = document.querySelector(".edition-gallery");
+    const track = document.querySelector(".edition-gallery-track");
+    const slides = document.querySelectorAll(".edition-gallery-slide");
+    const emptyMessage = document.querySelector(".edition-gallery-empty");
+    const slider = document.querySelector(".edition-gallery-slider");
+
+    if (!yearFilter || !activityFilter || !gallery || !track) return;
+
+    // Sorteer foto's: nieuwste editie eerst.
+    // Binnen een editie wordt data-order gebruikt.
+
+    const sortedSlides = Array.from(slides).sort((a, b) => {
+
+        const yearA = Number(a.dataset.year);
+        const yearB = Number(b.dataset.year);
+
+        if (yearA !== yearB) {
+            return yearB - yearA;
+        }
+
+        return Number(a.dataset.order) - Number(b.dataset.order);
+
+    });
+
+    sortedSlides.forEach(slide => track.appendChild(slide));
+
+    // Filter foto's op editie en activiteit.
+
+    function filterGallery() {
+
+        const selectedYear = yearFilter.value;
+        const selectedActivity = activityFilter.value;
+
+        let visibleCount = 0;
+
+        slides.forEach(slide => {
+
+            const matchesYear =
+                selectedYear === "all" ||
+                slide.dataset.year === selectedYear;
+
+            const matchesActivity =
+                selectedActivity === "all" ||
+                slide.dataset.activity === selectedActivity;
+
+            const isVisible = matchesYear && matchesActivity;
+
+            slide.hidden = !isVisible;
+
+            if (isVisible) {
+                visibleCount++;
+            }
+
+        });
+
+        emptyMessage.hidden = visibleCount > 0;
+
+        // Terug naar het begin na het aanpassen van de filters.
+        slider.scrollLeft = 0;
+
+        // Herbereken de scrollbar na het filteren.
+        window.dispatchEvent(new Event("resize"));
+
+    }
+
+    yearFilter.addEventListener("change", filterGallery);
+    activityFilter.addEventListener("change", filterGallery);
+
+    filterGallery();
+
+}
+
+// #endregion
+
+
+/* =========================================
+   9. INITIALISATIE
+   ========================================= */
+
+// #region 9. Initialisatie
 
 loadHeader();
 loadFooter();
@@ -557,7 +615,21 @@ loadFooter();
 setMaintenanceMode();
 
 // Sponsor-slider initialiseren
-updateSponsorScrollbar();
+updateSliderScrollbar(
+    ".sponsor-slider",
+    ".sponsor-scrollbar",
+    ".sponsor-scrollbar-thumb"
+);
+
+// Foto-slider initialiseren
+updateSliderScrollbar(
+    ".gallery-slider",
+    ".gallery-scrollbar",
+    ".gallery-scrollbar-thumb"
+);
+
+// Gallerij, vorige-edities pagina
+initializeEditionGallery();
 
 // Aftelklok onmiddellijk uitvoeren
 updateCountdown();

@@ -387,7 +387,7 @@ a {
         url("images/hero/muggenbergkermis-hero.jpg");
 
     background-size: cover;
-    background-position: center 80%; /* 75% = focus op de kermisattracties in het verticaal midden van de foto */
+    background-position: center 80%; /* 75% = focus op de kermistent in het verticaal midden van de foto */
     background-repeat: no-repeat;
 
     color: var(--cream);
@@ -2972,6 +2972,534 @@ a {
 
     .privacy-updated {
         margin-top: 30px;
+    }
+
+}
+
+/* #endregion */
+
+
+/* =========================================
+   0. ONDERHOUD | GENERAL
+   ========================================= */
+
+/* #region 0. ONDERHOUD | GENERAL */
+
+.maintenance-content[hidden],
+.normal-content[hidden] {
+    display: none !important;
+}
+
+/* Tijdelijke onderhoudsweergave */
+
+.event-maintenance-heading {
+    margin-bottom: 45px;
+}
+
+.event-maintenance {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 55px 45px;
+
+    text-align: center;
+
+    background-color: white;
+    border-radius: 15px;
+    border: 1px solid rgba(41, 41, 41, 0.15);
+    border-top: 5px solid var(--red);
+}
+
+.event-maintenance-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 65px;
+    height: 65px;
+
+    margin-bottom: 25px;
+
+    border-radius: 50%;
+    background-color: var(--yellow);
+    color: var(--blue);
+
+    font-size: 35px;
+    font-weight: 800;
+}
+
+.event-maintenance h2 {
+    margin-bottom: 15px;
+    color: var(--blue);
+}
+
+.event-maintenance p {
+    max-width: 550px;
+    margin-bottom: 30px;
+}
+
+.event-maintenance .button {
+    justify-content: center;
+}
+
+/* Activiteitsspecifieke accenten */
+
+    /* Algemene programmapagina */
+
+.event-programma .event-maintenance {
+    border-top-color: var(--red);
+}
+
+.event-programma .event-maintenance-icon {
+    background-color: var(--yellow);
+    color: var(--blue);
+}
+
+.event-programma .event-maintenance-label {
+    color: var(--red);
+}
+
+.event-programma .event-maintenance-extra {
+    color: var(--red);
+}
+
+    /* Details programmapagina */
+
+.event-bingo .event-maintenance {
+    border-top-color: var(--yellow);
+}
+
+.event-senioren .event-maintenance {
+    border-top-color: var(--orange);
+}
+
+.event-fuif .event-maintenance {
+    border-top-color: var(--red);
+    background-color: #292929;
+    color: var(--cream);
+}
+
+.event-fuif .event-maintenance h2 {
+    color: var(--yellow);
+}
+
+.event-fuif .event-maintenance-icon {
+    background-color: var(--red);
+    color: white;
+}
+
+.event-wandeling .event-maintenance {
+    border-top-color: #6A914B;
+}
+
+.event-kaas .event-maintenance {
+    border-top-color: var(--yellow);
+}
+
+.event-wielrennen .event-maintenance {
+    border-top-color: var(--blue);
+}
+
+.event-muziek .event-maintenance {
+    border-top-color: var(--orange);
+}
+
+    /* De Muggenbergse Stappers */
+
+.event-stappers .event-maintenance {
+    border-top-color: #6A914B;
+}
+
+.event-stappers .event-maintenance-icon {
+    background-color: #6A914B;
+    color: white;
+}
+
+.event-stappers .event-maintenance-label {
+    color: #6A914B;
+}
+
+.event-stappers .event-maintenance-extra {
+    color: var(--blue);
+}
+
+    /* Vorige edities */
+
+.event-edities .event-maintenance {
+    border-top-color: var(--orange);
+}
+
+.event-edities .event-maintenance-icon {
+    background-color: var(--orange);
+    color: white;
+}
+
+.event-edities .event-maintenance-label {
+    color: var(--orange);
+}
+
+.event-edities .event-maintenance-extra {
+    color: var(--blue);
+}
+
+    /* Sponsors */
+
+.event-sponsors .event-maintenance {
+    border-top-color: var(--yellow);
+}
+
+.event-sponsors .event-maintenance-icon {
+    background-color: var(--yellow);
+    color: var(--blue);
+}
+
+.event-sponsors .event-maintenance-label {
+    color: var(--orange);
+}
+
+.event-sponsors .event-maintenance-extra {
+    color: var(--blue);
+}
+
+
+
+
+/* Kleine label boven de onderhoudstitel */
+
+.event-maintenance-label {
+    margin-bottom: 12px;
+    color: var(--red);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.event-fuif .event-maintenance-label {
+    color: var(--yellow);
+}
+
+.event-maintenance-extra {
+    font-weight: 700;
+    color: var(--blue);
+}
+
+.event-fuif .event-maintenance-extra {
+    color: var(--yellow);
+}
+
+/* Smartphones */
+
+@media (max-width: 760px) {
+
+    .event-maintenance-heading {
+        margin-bottom: 30px;
+    }
+
+    .event-maintenance {
+        padding: 35px 22px;
+    }
+
+    .event-maintenance h2 {
+        font-size: 21px;
+    }
+
+}
+
+/* #endregion */
+
+
+/* =========================================
+   0. HOMEPAGE | ONDERHOUD
+   ========================================= */
+
+/* #region 0. Homepage | Onderhoud */
+
+.maintenance-hero {
+    min-height: clamp(650px, 85vh, 900px);
+}
+
+/* Onderhoudsmelding */
+
+.homepage-maintenance-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+
+    max-width: 650px;
+
+    padding: 25px 28px;
+
+    background-color: rgba(41, 41, 41, 0.88);
+
+    border-left: 5px solid var(--yellow);
+    border-radius: 5px;
+}
+
+/* Icoon */
+
+.homepage-maintenance-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 55px;
+    height: 55px;
+
+    border-radius: 50%;
+
+    background-color: var(--yellow);
+
+    font-size: 30px;
+}
+
+/* Tekst */
+
+.homepage-maintenance-text {
+    min-width: 0;
+}
+
+.homepage-maintenance-label {
+    margin-bottom: 8px;
+
+    color: var(--yellow);
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.homepage-maintenance-text h2 {
+    margin-bottom: 12px;
+
+    color: var(--cream);
+
+    font-size: clamp(20px, 2.5vw, 26px);
+    line-height: 1.2;
+}
+
+.homepage-maintenance-text > p:not(.homepage-maintenance-label) {
+    max-width: 520px;
+
+    margin-bottom: 12px;
+
+    color: var(--cream);
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.homepage-maintenance-text .homepage-maintenance-extra {
+    margin-bottom: 0;
+
+    color: var(--yellow);
+
+    font-weight: 800;
+}
+
+/* Mobiele weergave */
+
+@media (max-width: 760px) {
+
+    .maintenance-hero {
+        min-height: 680px;
+    }
+
+    .homepage-maintenance-message {
+        gap: 14px;
+        padding: 20px 16px;
+    }
+
+    .homepage-maintenance-icon {
+        width: 42px;
+        height: 42px;
+
+        font-size: 23px;
+    }
+
+    .homepage-maintenance-text h2 {
+        font-size: 20px;
+    }
+
+    .homepage-maintenance-text > p:not(.homepage-maintenance-label) {
+        font-size: 13px;
+    }
+
+}
+
+/* Kleine smartphones */
+
+@media (max-width: 380px) {
+
+    .homepage-maintenance-message {
+        gap: 10px;
+        padding: 17px 12px;
+    }
+
+    .homepage-maintenance-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 20px;
+    }
+
+}
+
+
+/* Desktop en grotere schermen */
+/* Desktop en grotere schermen */
+/* Desktop en grotere schermen */
+
+@media (min-width: 1001px) and (min-height: 650px) {
+
+    /* Volledige pagina binnen de schermhoogte */
+
+    body:has(.maintenance-hero:not([hidden])) {
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    body:has(.maintenance-hero:not([hidden])) main {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .maintenance-hero {
+        display: flex;
+        flex: 1 1 auto;
+        height: auto;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    /* Twee gelijkwaardige kolommen */
+
+    .maintenance-hero .hero-content {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-content: center;
+        align-items: center;
+        column-gap: 55px;
+
+        padding-top: 35px;
+        padding-bottom: 70px;
+    }
+
+    /* Linkerkolom */
+
+    .maintenance-hero .hero-label {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .maintenance-hero h1 {
+        grid-column: 1;
+        grid-row: 2;
+
+        width: 100%;
+        font-size: clamp(48px, 4.5vw, 76px);
+        letter-spacing: -3px;
+        line-height: 0.95;
+    }
+
+    .maintenance-hero .hero-subtitle {
+        grid-column: 1;
+        grid-row: 3;
+    }
+
+    /* Rechterkolom */
+
+    .homepage-maintenance-message {
+        grid-column: 2;
+        grid-row: 1 / 4;
+
+        width: 100%;
+        max-width: 650px;
+        justify-self: end;
+    }
+
+}
+
+
+/* tablets en kleinere laptops */
+/* tablets en kleinere laptops */
+/* tablets en kleinere laptops */
+
+@media (min-width: 761px) and (max-width: 1000px) {
+
+    .maintenance-hero .hero-content {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .maintenance-hero h1 {
+        font-size: clamp(48px, 8vw, 76px);
+    }
+
+    .homepage-maintenance-message {
+        width: 100%;
+        max-width: 650px;
+    }
+
+}
+
+
+/* Kleine schermhoogte */
+/* Kleine schermhoogte */
+/* Kleine schermhoogte */
+
+@media (max-width: 1000px) and (max-height: 600px) {
+
+    body:has(.maintenance-hero:not([hidden])) {
+        height: auto;
+        min-height: 100vh;
+        min-height: 100dvh;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    body:has(.maintenance-hero:not([hidden])) main {
+        display: block;
+        min-height: 0;
+        overflow: visible;
+    }
+
+    .maintenance-hero {
+        display: flex;
+        height: auto;
+        min-height: 680px;
+        overflow: visible;
+    }
+
+    .maintenance-hero .hero-content {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+
+        padding-top: 35px;
+        padding-bottom: 90px;
+    }
+
+    .maintenance-hero h1 {
+        font-size: clamp(42px, 7vw, 65px);
+    }
+
+    .homepage-maintenance-message {
+        width: 100%;
+        max-width: 650px;
     }
 
 }

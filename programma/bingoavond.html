@@ -20,7 +20,7 @@
     <script src="../script.js" defer></script>
 </head>
 
-<body>
+<body class="maintenance-mode">
 
     <!-- #region Header en navigatie -->
     
@@ -29,10 +29,11 @@
     <!-- #endregion -->
 
 
-    <!-- #region Bingoavond -->
     <main>
 
-        <section class="event-detail section-padding page-content">
+        <!-- #region Bingoavond -->
+
+        <section class="event-detail section-padding page-content normal-content" hidden>
 
             <div class="container">
 
@@ -137,8 +138,57 @@
 
         </section>
 
+        <!-- #endregion -->
+
+
+        <!-- #region ONDERHOUD | Bingoavond -->
+
+        <section class="event-detail section-padding page-content event-bingo maintenance-content" hidden>
+
+            <div class="container">
+
+                <div class="section-heading event-maintenance-heading">
+                    <p class="eyebrow">KIJK, DENK EN SPEEL MEE!</p>
+                    <h1>Bingoavond</h1>
+                    <p class="event-intro">
+                        Een avond vol spanning, plezier en misschien wel een
+                        mooie prijs! Tijdens onze gezellige bingoavond is het
+                        altijd uitkijken naar dat ene ontbrekende nummertje.
+                    </p>
+                </div>
+
+                <div class="event-maintenance">
+
+                    <div class="event-maintenance-icon" aria-hidden="true">🎱</div>
+
+                    <p class="event-maintenance-label">EVEN GEDULD...</p>
+
+                    <h2>De balletjes rollen binnenkort!</h2>
+
+                    <p>
+                        We leggen momenteel de laatste hand aan alle praktische
+                        informatie. Binnenkort ontdek je wanneer we starten,
+                        hoe je kan deelnemen en welke mooie prijzen er te winnen zijn.
+                    </p>
+
+                    <p class="event-maintenance-extra">
+                        Hou je bingokaart alvast in de aanslag!
+                    </p>
+
+                    <a href="../programma.html" class="button button-primary">
+                        Ontdek het volledige programma
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- #endregion -->
+
     </main>
-    <!-- #endregion -->
 
 
     <!-- #region Footer -->

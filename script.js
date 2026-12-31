@@ -2,6 +2,69 @@
    MUGGENBERGKERMIS - INTERACTIVITEIT - script.js
    =============================================== */
 
+/* =========================================
+   0. ONDERHOUDSMODUS DETAILPAGINA'S
+   ========================================= */
+
+// Centrale onderhoudsinstellingen per activiteit
+    // Pagina in onderhoud = true
+    // Pagina online-niet in onderhoud = false
+
+const globalMaintenanceMode = true;
+
+const maintenanceSettings = {
+    // Homepagina - Index
+    "index": true,
+
+    // Algemene programmapagina
+    "programma": false,
+    
+    // Details programmapagina's
+    "bingoavond": true,
+    "seniorennamiddag": true,
+    "fuif": true,
+    "wandeling": true,
+    "kaas-wijnavond": true,
+    "wielrennen": true,
+    "live-muziek": true,
+
+    // Overige pagina's
+    "de-muggenbergse-stappers": false,
+    "vorige-edities": true,
+    "sponsors": true
+
+};
+
+// #region 0. Onderhoudsmodus
+
+// Onderhoudsmodus instellen
+function setMaintenanceMode() {
+
+    // Bestandsnaam van de huidige pagina ophalen
+    const page = window.location.pathname
+        .split("/")
+        .pop()
+        .replace(".html", "");
+
+    // De twee inhoudsblokken ophalen
+    const maintenanceContent = document.querySelector(".maintenance-content");
+    const normalContent = document.querySelector(".normal-content");
+
+    // Stoppen wanneer de pagina geen onderhoudsblokken bevat
+    if (!maintenanceContent || !normalContent) return;
+
+    // Onderhoudsinstelling voor deze pagina ophalen
+     const isMaintenance = globalMaintenanceMode ||
+        (maintenanceSettings[page] ?? false);
+
+    // Juiste inhoud tonen
+    maintenanceContent.hidden = !isMaintenance;
+    normalContent.hidden = isMaintenance;
+
+}
+
+// #endregion
+
 
 /* =========================================
    1. CENTRALE HEADER INLADEN
@@ -405,13 +468,16 @@ if (contactForm) {
 
 
 /* =========================================
-   7. INITIALISATIE
+   8. INITIALISATIE
    ========================================= */
 
-// #region 7. Initialisatie
+// #region 8. Initialisatie
 
 loadHeader();
 loadFooter();
+
+// Onderhoudsmodus detailpagina's
+setMaintenanceMode();
 
 // Aftelklok onmiddellijk uitvoeren
 updateCountdown();

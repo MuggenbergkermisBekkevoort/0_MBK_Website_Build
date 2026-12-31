@@ -1551,16 +1551,141 @@ a {
     background-color: var(--cream);
 }
 
-.sponsor-placeholder {
-    margin-top: 35px;
-    min-height: 120px;
+/* Horizontale sponsor-slider */
+
+.sponsor-slider {
+    margin-top: 40px;
+    width: 100%;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+
+    padding: 5px 0 18px;
+
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.sponsor-slider::-webkit-scrollbar {
+    display: none;
+}
+
+
+/* Rij met sponsorlogo's */
+
+.sponsor-slider-track {
     display: flex;
-    justify-content: center;
+    align-items: stretch;
+    gap: 20px;
+
+    width: fit-content;
+    min-width: 0;
+    padding-right: 20px;
+}
+
+
+/* Individuele sponsor */
+
+.sponsor-slide {
+    flex: 0 0 300px;
+    min-width: 0;
+    box-sizing: border-box;
+
+    height: 250px;
+    padding: 18px;
+
+    display: flex;
     align-items: center;
-    border: 2px dashed #c5bcae;
-    color: #777;
-    text-align: center;
-    padding: 20px;
+    justify-content: center;
+
+    background-color: white;
+
+    border: 1px solid rgba(41, 41, 41, 0.12);
+    border-radius: 5px;
+
+    scroll-snap-align: start;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+/* Sponsorlogo */
+
+.sponsor-slide img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+
+    object-fit: contain;
+    object-position: center;
+}
+
+
+/* Hover-effect */
+
+.sponsor-slide:hover {
+    transform: translateY(-4px);
+
+    box-shadow: 0 8px 20px rgba(41, 41, 41, 0.12);
+}
+
+
+/* Scrollbalk */
+
+.sponsor-scrollbar {
+    position: relative;
+
+    width: 100%;
+    height: 7px;
+    margin-top: 12px;
+
+    background-color: rgba(41, 41, 41, 0.08);
+    border-radius: 10px;
+
+    overflow: hidden;
+}
+
+.sponsor-scrollbar-thumb {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    height: 100%;
+
+    background-color: var(--yellow-dark);
+    border-radius: 10px;
+
+    transition: background-color 0.2s ease;
+}
+
+
+/* Smartphones */
+
+@media (max-width: 760px) {
+
+    .sponsor-slider {
+        margin-top: 30px;
+    }
+
+    .sponsor-slider-track {
+        width: fit-content;
+        min-width: 100%;
+        gap: 15px;
+    }
+
+    .sponsor-slide {
+        flex-basis: 190px;
+        height: 115px;
+        padding: 15px;
+    }
+
 }
 
 /* #endregion */
@@ -2339,8 +2464,203 @@ a {
 
 /* #region 5. Sponsors | DETAIL */
 
-.to-be-determined {
+
+/* Introductie */
+
+.sponsors-heading {
+    max-width: 850px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.sponsors-heading .event-intro {
+    margin-bottom: 15px;
+}
+
+.sponsors-thank-you {
+    margin-top: 20px;
+    color: var(--blue);
+    font-weight: 700;
+}
+
+
+/* Sponsoroverzicht - asymmetrisch raster */
+
+.sponsor-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-flow: dense;
+    align-items: stretch;
+    gap: 20px;
+
+    margin-top: 55px;
+}
+
+
+/* Individuele sponsor */
+
+.sponsor-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    min-height: 190px;
+
+    padding: 22px;
+
     background-color: white;
+    border: 1px solid rgba(41, 41, 41, 0.12);
+    border-radius: 5px;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.sponsor-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(41, 41, 41, 0.12);
+}
+
+
+/* Logo's */
+
+.sponsor-item img {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    max-height: 230px;
+
+    height: auto;
+
+    object-fit: contain;
+    object-position: center;
+}
+
+
+/* Individuele afmetingen */
+
+/* Sponsor 1 - groot */
+.sponsor-item:nth-child(1) {
+    grid-column: span 4;
+    min-height: 250px;
+}
+
+/* Sponsor 2 */
+.sponsor-item:nth-child(2) {
+    grid-column: span 2;
+    min-height: 250px;
+}
+
+/* Sponsors 3 en 4 */
+.sponsor-item:nth-child(3),
+.sponsor-item:nth-child(4) {
+    grid-column: span 2;
+    min-height: 210px;
+}
+
+/* Sponsors 5 en 6 */
+.sponsor-item:nth-child(5),
+.sponsor-item:nth-child(6) {
+    grid-column: span 3;
+    min-height: 230px;
+}
+
+/* Sponsors 7 en 8 */
+.sponsor-item:nth-child(7),
+.sponsor-item:nth-child(8) {
+    grid-column: span 3;
+    min-height: 220px;
+}
+
+/* Sponsors 9 en 10 */
+.sponsor-item:nth-child(9),
+.sponsor-item:nth-child(10) {
+    grid-column: span 2;
+    min-height: 210px;
+}
+
+/* Sponsors 11 en 12 */
+.sponsor-item:nth-child(11),
+.sponsor-item:nth-child(12) {
+    grid-column: span 3;
+    min-height: 230px;
+}
+
+
+/* Afsluitende bedanking */
+
+.sponsors-footer {
+    max-width: 750px;
+
+    margin: 70px auto 0;
+    padding: 35px;
+
+    background-color: white;
+
+    border-top: 4px solid var(--yellow);
+    border-radius: 5px;
+
+    text-align: center;
+}
+
+.sponsors-footer h2 {
+    margin-bottom: 15px;
+    color: var(--blue);
+}
+
+.sponsors-footer p {
+    margin-bottom: 10px;
+}
+
+
+/* Tablets */
+
+@media (max-width: 1000px) {
+
+    .sponsor-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .sponsor-item {
+        grid-column: span 2 !important;
+    }
+
+}
+
+
+/* Smartphones */
+
+@media (max-width: 760px) {
+
+    .sponsors-heading {
+        margin-bottom: 35px;
+    }
+
+    .sponsor-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        margin-top: 35px;
+    }
+
+    .sponsor-item {
+        grid-column: span 1 !important;
+        min-height: 190px;
+        padding: 15px;
+    }
+
+    .sponsor-item img {
+        max-height: 260px;
+    }
+
+    .sponsors-footer {
+        margin-top: 45px;
+        padding: 25px 20px;
+    }
+
 }
 
 /* #endregion */

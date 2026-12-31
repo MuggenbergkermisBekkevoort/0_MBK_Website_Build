@@ -10,11 +10,11 @@
     // Pagina in onderhoud = true
     // Pagina online-niet in onderhoud = false
 
-const globalMaintenanceMode = true;
+const globalMaintenanceMode = false;
 
 const maintenanceSettings = {
     // Homepagina - Index
-    "index": true,
+    "index": false,
 
     // Algemene programmapagina
     "programma": false,
@@ -31,7 +31,7 @@ const maintenanceSettings = {
     // Overige pagina's
     "de-muggenbergse-stappers": false,
     "vorige-edities": true,
-    "sponsors": true
+    "sponsors": false
 
 };
 
@@ -468,6 +468,83 @@ if (contactForm) {
 
 
 /* =========================================
+   7. SPONSOR-SLIDER
+   ========================================= */
+
+// #region 7. Sponsor-slider
+
+function updateSponsorScrollbar() {
+
+    const slider = document.querySelector(".sponsor-slider");
+    const track = document.querySelector(".sponsor-slider-track");
+    const scrollbar = document.querySelector(".sponsor-scrollbar");
+    const thumb = document.querySelector(".sponsor-scrollbar-thumb");
+    const debug = document.getElementById("sponsor-debug");
+
+    if (!slider || !track || !scrollbar || !thumb) return;
+
+    const update = () => {
+
+        const maxScroll = slider.scrollWidth - slider.clientWidth;
+
+        const scrollbarWidth = scrollbar.clientWidth;
+
+        const thumbWidth = Math.max(
+            40,
+            scrollbarWidth * (slider.clientWidth / slider.scrollWidth)
+        );
+
+        thumb.style.width = `${thumbWidth}px`;
+
+        const maxPosition = scrollbarWidth - thumbWidth;
+
+        const progress = maxScroll > 0
+            ? slider.scrollLeft / maxScroll
+            : 0;
+
+        thumb.style.left = `${progress * maxPosition}px`;
+
+        if (debug) {
+
+            const styles = window.getComputedStyle(track);
+
+            const positions = [...track.children].map((sponsor, index) => {
+                const rect = sponsor.getBoundingClientRect();
+
+                return `
+                    Sponsor ${index + 1}:
+                    links ${rect.left.toFixed(1)}px |
+                    rechts ${rect.right.toFixed(1)}px |
+                    breedte ${rect.width.toFixed(1)}px
+                `;
+            });
+
+//            debug.innerHTML = `
+//              <strong>SPONSOR SLIDER - POSITION DEBUG</strong><br><br>
+//
+//                Trackbreedte: ${track.scrollWidth}px<br>
+//                Sliderbreedte: ${slider.clientWidth}px<br>
+//                Track gap: ${styles.gap}<br>
+//                Track justify-content: ${styles.justifyContent}<br>
+//                Track flex-wrap: ${styles.flexWrap}<br>
+//                Track width: ${styles.width}<br><br>
+//
+//                <strong>Posities sponsorblokken:</strong><br>
+//                ${positions.join("<br>")}
+//            `;
+        }
+    };
+
+    slider.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+
+    update();
+}
+
+// #endregion
+
+
+/* =========================================
    8. INITIALISATIE
    ========================================= */
 
@@ -478,6 +555,9 @@ loadFooter();
 
 // Onderhoudsmodus detailpagina's
 setMaintenanceMode();
+
+// Sponsor-slider initialiseren
+updateSponsorScrollbar();
 
 // Aftelklok onmiddellijk uitvoeren
 updateCountdown();
